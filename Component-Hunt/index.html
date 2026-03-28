@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Hunt – Amazon</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f0f2f5; padding: 30px 20px; color: #222; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 6px; font-size: 1.6rem; }
+        .subtitle { text-align: center; color: #888; margin-bottom: 36px; font-size: 0.9rem; }
+
+        .page-layout {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .component-block {
+            background: #fff;
+            border-radius: 8px;
+            padding: 18px 22px;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+            position: relative;
+            cursor: default;
+            transition: border-color 0.2s;
+        }
+
+        .component-block:hover { border-color: var(--color); }
+
+        .component-label {
+            position: absolute;
+            top: -12px;
+            left: 16px;
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 20px;
+            color: #fff;
+            background: var(--color);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        /* Navbar */
+        .navbar-demo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-logo { font-size: 1.4rem; font-weight: bold; color: #ff9900; }
+        .nav-search {
+            flex: 1;
+            display: flex;
+            min-width: 200px;
+        }
+        .nav-search input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px 0 0 4px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .nav-search button {
+            padding: 8px 14px;
+            background: #ff9900;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .nav-links-demo { display: flex; gap: 16px; font-size: 0.85rem; color: #333; }
+        .nav-links-demo span { cursor: pointer; }
+        .nav-links-demo span:hover { color: #ff9900; }
+
+        /* Hero Banner */
+        .hero-demo {
+            background: linear-gradient(90deg, #232f3e, #37475a);
+            color: #fff;
+            border-radius: 6px;
+            padding: 28px 24px;
+            text-align: center;
+        }
+        .hero-demo h2 { font-size: 1.3rem; margin-bottom: 8px; }
+        .hero-demo p { font-size: 0.85rem; color: #ccc; margin-bottom: 14px; }
+        .hero-demo button { background: #ff9900; border: none; padding: 10px 22px; border-radius: 4px; font-size: 0.9rem; cursor: pointer; font-weight: bold; }
+
+        /* Product Grid */
+        .product-grid-demo {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .product-card-demo {
+            background: #f9f9f9;
+            border-radius: 6px;
+            padding: 14px;
+            border: 1px solid #eee;
+            font-size: 0.82rem;
+        }
+        .product-card-demo .prod-img {
+            width: 100%;
+            height: 60px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 0.75rem;
+        }
+        .product-card-demo .prod-name { font-weight: bold; margin-bottom: 4px; }
+        .product-card-demo .prod-price { color: #b12704; font-weight: bold; }
+        .product-card-demo .prod-rating { color: #ff9900; font-size: 0.75rem; }
+
+        /* Footer */
+        .footer-demo {
+            background: #232f3e;
+            color: #ccc;
+            border-radius: 6px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.8rem;
+        }
+        .footer-col h4 { color: #fff; margin-bottom: 8px; font-size: 0.85rem; }
+        .footer-col p { line-height: 2; cursor: pointer; }
+        .footer-col p:hover { color: #fff; }
+
+        /* Sidebar */
+        .sidebar-layout { display: flex; gap: 12px; }
+        .sidebar-demo {
+            width: 180px;
+            flex-shrink: 0;
+            font-size: 0.82rem;
+        }
+        .sidebar-demo .category {
+            padding: 7px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 4px;
+        }
+        .sidebar-demo .category:hover { background: #fff3e0; color: #e65c00; }
+        .sidebar-demo .category.active { background: #ff9900; color: #fff; }
+        .sidebar-content { flex: 1; background: #f9f9f9; border-radius: 6px; padding: 16px; font-size: 0.85rem; color: #888; display: flex; align-items: center; justify-content: center; }
+
+        .legend {
+            max-width: 960px;
+            margin: 24px auto 0;
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px 24px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+        }
+        .legend h3 { font-size: 1rem; margin-bottom: 14px; color: #2c3e50; }
+        .legend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+        .legend-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
+        .legend-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+
+        @media (max-width: 600px) {
+            .product-grid-demo { grid-template-columns: repeat(2, 1fr); }
+            .sidebar-layout { flex-direction: column; }
+            .sidebar-demo { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Component Hunt</h1>
+<p class="subtitle">Breaking down Amazon's homepage into reusable components</p>
+
+<div class="page-layout">
+
+    <!-- Navbar -->
+    <div class="component-block" style="--color: #e74c3c;">
+        <span class="component-label">Navbar</span>
+        <div class="navbar-demo">
+            <div class="nav-logo">amazon</div>
+            <div class="nav-search">
+                <input type="text" placeholder="Search products..." />
+                <button>🔍</button>
+            </div>
+            <div class="nav-links-demo">
+                <span>Account</span>
+                <span>Orders</span>
+                <span>Cart 🛒</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="component-block" style="--color: #e67e22;">
+        <span class="component-label">Hero Banner</span>
+        <div class="hero-demo">
+            <h2>Great Indian Festival Sale</h2>
+            <p>Up to 70% off on Electronics, Fashion & More</p>
+            <button>Shop Now</button>
+        </div>
+    </div>
+
+    <!-- Sidebar + Product Grid -->
+    <div class="component-block" style="--color: #8e44ad; padding-top: 26px;">
+        <span class="component-label">Sidebar + Product Grid</span>
+        <div class="sidebar-layout">
+            <div class="component-block sidebar-demo" style="--color: #3498db; padding-top: 22px;">
+                <span class="component-label" style="font-size:0.65rem;">Sidebar</span>
+                <div class="category active">Electronics</div>
+                <div class="category">Books</div>
+                <div class="category">Clothing</div>
+                <div class="category">Home</div>
+                <div class="category">Sports</div>
+            </div>
+            <div style="flex:1;">
+                <div class="component-block" style="--color: #27ae60; padding-top: 22px; background: transparent; box-shadow: none; border: 2px dashed #27ae60;">
+                    <span class="component-label">Product Grid</span>
+                    <div class="product-grid-demo">
+                        <div class="product-card-demo">
+                            <div class="prod-img">📱</div>
+                            <div class="prod-name">Smartphone X</div>
+                            <div class="prod-price">₹12,999</div>
+                            <div class="prod-rating">★★★★☆</div>
+                        </div>
+                        <div class="product-card-demo">
+                            <div class="prod-img">💻</div>
+                            <div class="prod-name">Laptop Pro</div>
+                            <div class="prod-price">₹54,999</div>
+                            <div class="prod-rating">★★★★★</div>
+                        </div>
+                        <div class="product-card-demo">
+                            <div class="prod-img">🎧</div>
+                            <div class="prod-name">Headphones</div>
+                            <div class="prod-price">₹2,499</div>
+                            <div class="prod-rating">★★★☆☆</div>
+                        </div>
+                        <div class="product-card-demo">
+                            <div class="prod-img">⌚</div>
+                            <div class="prod-name">Smartwatch</div>
+                            <div class="prod-price">₹8,999</div>
+                            <div class="prod-rating">★★★★☆</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="component-block" style="--color: #2c3e50;">
+        <span class="component-label">Footer</span>
+        <div class="footer-demo">
+            <div class="footer-col">
+                <h4>Get to Know Us</h4>
+                <p>About Us</p>
+                <p>Careers</p>
+                <p>Press Releases</p>
+            </div>
+            <div class="footer-col">
+                <h4>Make Money with Us</h4>
+                <p>Sell on Amazon</p>
+                <p>Affiliate Program</p>
+            </div>
+            <div class="footer-col">
+                <h4>Let Us Help You</h4>
+                <p>Your Account</p>
+                <p>Returns</p>
+                <p>Help</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Legend -->
+<div class="legend">
+    <h3>Component Legend</h3>
+    <div class="legend-grid">
+        <div class="legend-item"><div class="legend-dot" style="background:#e74c3c"></div> Navbar – top navigation bar</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e67e22"></div> Hero Banner – promotional banner</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3498db"></div> Sidebar – category filter panel</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#27ae60"></div> Product Grid – reusable product cards</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#2c3e50"></div> Footer – links and info</div>
+    </div>
+</div>
+
+</body>
+</html>

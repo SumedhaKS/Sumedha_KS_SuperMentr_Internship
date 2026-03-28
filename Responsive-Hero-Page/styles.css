@@ -1,0 +1,12 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.navbar { display: flex; justify-content: space-between; align-items: center; background: #222; padding: 1rem; }
+.logo { color: #fff; font-size: 1.5rem; font-weight: bold; }
+.nav-links { list-style: none; display: flex; }
+.nav-links li { margin-left: 1.5rem; }
+.nav-links a { color: #fff; text-decoration: none; font-size: 1rem; }
+.nav-links a:hover { color: #00bcd4; }
+@media (max-width: 768px) {
+  .navbar { flex-direction: column; align-items: flex-start; }
+  .nav-links { flex-direction: column; width: 100%; margin-top: 1rem; }
+  .nav-links li { margin: 0.5rem 0; }
+}

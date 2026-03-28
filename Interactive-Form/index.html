@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="form-card">
+        <h1>Create Account</h1>
+        <p class="subtitle">Fill in the details below to get started.</p>
+
+        <form id="signupForm" novalidate>
+            <div class="field-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="John Doe" />
+                <span class="field-error" id="nameError"></span>
+            </div>
+            <div class="field-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="john@example.com" />
+                <span class="field-error" id="emailError"></span>
+            </div>
+            <div class="field-group">
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" placeholder="9876543210" />
+                <span class="field-error" id="phoneError"></span>
+            </div>
+            <div class="field-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Min 8 characters" />
+                <span class="field-error" id="passwordError"></span>
+            </div>
+            <div class="field-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Repeat your password" />
+                <span class="field-error" id="confirmError"></span>
+            </div>
+            <button type="submit">Create Account</button>
+        </form>
+
+        <div id="successMsg" class="success-msg" style="display:none">
+            Account created successfully! Welcome aboard.
+        </div>
+    </div>
+</div>
+
+<script src="form.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Student Manager</h1>
+
+    <div class="form-section">
+        <h2>Add Student</h2>
+        <input type="text" id="studentName" placeholder="Student Name" />
+        <div class="marks-row">
+            <input type="number" id="mark1" placeholder="Math (0-100)" min="0" max="100" />
+            <input type="number" id="mark2" placeholder="Science (0-100)" min="0" max="100" />
+            <input type="number" id="mark3" placeholder="English (0-100)" min="0" max="100" />
+            <input type="number" id="mark4" placeholder="History (0-100)" min="0" max="100" />
+            <input type="number" id="mark5" placeholder="CS (0-100)" min="0" max="100" />
+        </div>
+        <p id="errorMsg" class="error"></p>
+        <button onclick="addStudent()">Add Student</button>
+    </div>
+
+    <div id="statsSection" class="stats-section" style="display:none">
+        <div class="stat-box">
+            <span class="stat-label">Total Students</span>
+            <span class="stat-value" id="totalStudents">0</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Class Average</span>
+            <span class="stat-value" id="classAverage">0</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Top Performer</span>
+            <span class="stat-value" id="topPerformer">-</span>
+        </div>
+    </div>
+
+    <div id="studentList"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
